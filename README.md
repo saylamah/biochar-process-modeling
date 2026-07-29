@@ -1,55 +1,349 @@
-# Biomass Process Modeling
+# Biochar and Biomass Process Modeling
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20841046.svg)](https://doi.org/10.5281/zenodo.20841046)
 
-Simplified engineering models, Cantera-based reactor examples, curated simulation data, and technical notes for biomass conversion, biochar production, heat generation, syngas formation, and screening-level carbon-management assessment.
+Transparent engineering models, Cantera-based reactor examples, curated simulation data, and technical documentation for biomass thermochemical conversion, biochar formation, syngas generation, heat production, and screening-level carbon-management assessment.
 
-This repository is being developed as an open technical companion to selected publications by Ahmad Saylam on biomass conversion, thermochemical process development, waste-to-X pathways, biochar, syngas, and preliminary carbon-credit potential.
+---
 
-## Repository status
+## Purpose
 
-**Initial public technical repository.**
+Biomass thermochemical conversion involves strongly coupled physical and chemical processes, including:
 
-The repository contains:
+- feedstock heating;
+- moisture evaporation;
+- primary devolatilization;
+- tar formation and cracking;
+- gas-phase oxidation;
+- char formation;
+- char oxidation and gasification;
+- heat release and heat consumption;
+- residence-time effects;
+- feedstock and operating-condition variability.
 
-- a cleaned repository structure;
-- selected source-publication references;
-- a wood-pyrolysis mechanism file;
-- the original uploaded simulation script;
-- a refactored Python entry point for future reproducible simulations;
-- curated simulation CSV data for selected sensitivity cases;
-- documentation on model consistency, assumptions, limitations, and validation needs.
+This repository provides a transparent starting point for examining these interactions through simplified reactor calculations, curated simulation results, and structured engineering interpretation.
 
-The current model should be treated as a **screening and process-orientation tool**, not as an experimentally validated design basis.
+The objective is not to provide a universally predictive biomass-conversion model. It is to support:
 
-Experimental validation, parameter review, unit-consistency checks, mass-balance checks, and sensitivity testing remain part of the development roadmap.
+- process understanding;
+- sensitivity analysis;
+- model reconstruction;
+- reproducible calculation workflows;
+- validation planning;
+- early-stage process comparison;
+- responsible technical communication.
 
-## Technical scope
+---
 
-The repository focuses on four connected questions:
+## Practical Engineering Questions
 
-1. How do temperature, moisture content, oxygen exposure, and residence time influence biomass-to-biochar conversion?
-2. How do drying, pyrolysis, partial oxidation, char conversion, and gas formation interact in a simplified reactor model?
-3. How can syngas use, heat supply, and emissions be compared across different thermochemical treatment concepts?
-4. How can biochar and pyrogenic carbon be discussed responsibly in the context of carbon management and preliminary carbon-credit potential?
+The repository is intended to support questions such as:
 
-## Scientific basis
+- How do temperature, moisture, oxygen availability, and residence time influence predicted biomass conversion?
+- Under which conditions does the simplified model favor char, tar, permanent gases, or oxidation products?
+- How do drying, pyrolysis, partial oxidation, and gasification interact in the current reaction scheme?
+- How sensitive are predicted biochar and syngas yields to operating assumptions?
+- Which model parameters require experimental validation?
+- Which trends are robust, and which may result from model structure or unit assumptions?
+- What information is required before transferring a simulation result to pilot or industrial scale?
+- How should heat generation, syngas use, carbon retention, and emissions be compared across thermochemical process concepts?
+- Which additional measurements are needed before discussing carbon-storage or carbon-credit potential?
 
-The initial repository is based on three related technical outputs:
+---
 
-- **Enhancing Biomass Conversion: Advanced Modelling and Process Optimization for Efficient Biochar and Heat Production**  
-  DOI: `10.5281/zenodo.19438451`
+## Application Scope
 
-- **Advancing Waste-to-X Technologies: Sustainable Thermochemical Pathways for Biomass Valorization and Carbon Credit Potential**  
-  DOI: `10.5281/zenodo.19785243`
+The current repository addresses selected aspects of:
 
-- **Thermochemical Process Development: From Mechanism to Scale-Up and Industrial Adoption**  
-  DOI: `10.5281/zenodo.20760609`
+- biomass pyrolysis;
+- biochar formation;
+- partial oxidation;
+- simplified biomass gasification;
+- syngas-component formation;
+- heat generation;
+- residence-time effects;
+- moisture sensitivity;
+- temperature sensitivity;
+- oxygen-to-inert-gas sensitivity;
+- preliminary carbon-retention and carbon-management screening.
 
-## Repository layout
+The repository may support:
+
+- scientific and engineering education;
+- early-stage process evaluation;
+- qualitative sensitivity studies;
+- model and mechanism reconstruction;
+- preparation of experimental programmes;
+- development of more advanced reactor models;
+- technical communication related to biomass and waste-to-X concepts.
+
+It should not be interpreted as a complete industrial biochar-plant simulator.
+
+---
+
+## Current Model Representation
+
+The current Cantera mechanism uses a simplified, pseudo-homogeneous representation of biomass conversion.
+
+Pseudo-species such as:
+
+- `WOOD`;
+- `CHAR`;
+- `TAR`;
+- selected gas-phase products;
+- water
+
+are represented within a common reaction framework to examine approximate conversion pathways and qualitative process trends.
+
+The mechanism includes simplified representations of processes such as:
+
+- moisture evaporation;
+- wood decomposition;
+- tar formation and cracking;
+- gas-phase oxidation;
+- char oxidation;
+- char gasification;
+- methanation;
+- water–gas-shift chemistry.
+
+This formulation is useful for screening and model development, but it does not constitute a complete multiphase biomass-reactor description.
+
+The current model does not explicitly resolve:
+
+- biomass-particle geometry;
+- internal particle-temperature gradients;
+- particle shrinkage;
+- pore development;
+- intraparticle diffusion;
+- detailed mineral and ash chemistry;
+- feedstock-specific biochemical composition;
+- tar speciation;
+- aerosol formation;
+- solid–gas momentum coupling;
+- radiation inside a particle bed;
+- detailed reactor hydrodynamics;
+- equipment heat losses;
+- industrial control behavior.
+
+---
+
+## Current Repository Contents
+
+The repository currently includes:
+
+- a structured public repository;
+- selected publication references;
+- a Cantera-compatible wood-pyrolysis mechanism;
+- the preserved original simulation script;
+- refactored Python modules for further development;
+- a parameterized command-line entry point;
+- representative curated simulation data;
+- sensitivity cases for:
+  - moisture;
+  - temperature;
+  - oxygen/inert-gas composition;
+- feedstock and carbon-screening utilities;
+- documentation of assumptions and limitations;
+- model-consistency notes;
+- a validation-development plan;
+- basic automated software tests.
+
+---
+
+## Scientific and Engineering Basis
+
+The repository is connected to the following technical works:
+
+### Biomass Conversion and Biochar Production
+
+**Enhancing Biomass Conversion: Advanced Modelling and Process Optimization for Efficient Biochar and Heat Production**
+
+DOI: `10.5281/zenodo.19438451`
+
+### Waste-to-X and Carbon-Management Context
+
+**Advancing Waste-to-X Technologies: Sustainable Thermochemical Pathways for Biomass Valorization and Carbon Credit Potential**
+
+DOI: `10.5281/zenodo.19785243`
+
+### Process-Development and Scale-Up Framework
+
+**Thermochemical Process Development: From Mechanism to Scale-Up and Industrial Adoption**
+
+DOI: `10.5281/zenodo.20760609`
+
+These publications provide scientific and engineering context. The current repository does not automatically reproduce every published figure, value, or conclusion.
+
+Exact reproduction requires confirmation of:
+
+- model version;
+- mechanism version;
+- initial conditions;
+- temperature units;
+- feed composition;
+- reactor assumptions;
+- numerical settings;
+- post-processing method.
+
+---
+
+## Curated Simulation Data
+
+Selected Cantera simulation outputs are provided in `data/curated/`.
+
+They allow the qualitative examination of:
+
+- biomass conversion;
+- predicted char formation;
+- moisture effects;
+- temperature effects;
+- oxygen/inert-gas effects;
+- carbon monoxide formation;
+- hydrogen formation;
+- methane formation;
+- carbon dioxide formation.
+
+The current sensitivity groups are stored in:
+
+```text
+data/curated/moisture_sweep_T790_O2-N2-23-77/
+data/curated/temperature_sweep_H2O10_O2-N2-23-77/
+data/curated/oxygen_sweep_H2O10_T790/
+```
+
+A case overview is provided in:
+
+```text
+data/manifest_simulation_cases.csv
+```
+
+Supporting notes are available in:
+
+```text
+data/README.md
+docs/model_consistency_notes.md
+docs/model_validation_plan.md
+```
+
+The curated CSV files contain **simulation results**, not experimental measurements.
+
+They are suitable for:
+
+- qualitative comparison;
+- trend visualization;
+- regression checking;
+- documentation;
+- development of plotting and analysis tools.
+
+They should not be used directly as validated design data for an industrial biomass or biochar facility.
+
+---
+
+## Quick Start
+
+### Using Conda
+
+Create and activate the environment:
+
+```bash
+conda env create -f environment.yml
+conda activate biochar-carbon
+```
+
+### Using `venv` and `pip`
+
+```bash
+python -m venv .venv
+```
+
+On Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+On Windows:
+
+```text
+.venv\Scripts\activate
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run a representative case:
+
+```bash
+python scripts/run_biochar_case.py \
+  --temperature-k 1063.15 \
+  --biomass-kg-h 100 \
+  --air-kg-h 466 \
+  --moisture 0.10 \
+  --ash 0.015 \
+  --time-s 1800 \
+  --output results/base_case.csv
+```
+
+The mechanism is stored in:
+
+```text
+mechanisms/Wood_pyrolysis.yaml
+```
+
+The preserved original script is stored in:
+
+```text
+originals/blasi_original.py
+```
+
+The original script is retained for provenance and reconstruction. Its presence does not imply that every equation, parameter, unit, or numerical implementation has been independently validated.
+
+---
+
+## Important Temperature-Unit Issue
+
+The original script contains:
+
+```python
+tk = 790.0
+```
+
+and passes this value to Cantera as Kelvin.
+
+However, some associated publication figures and captions refer to temperatures such as:
+
+```text
+780 °C
+790 °C
+800 °C
+```
+
+These values are not equivalent to 780, 790, and 800 K.
+
+For example:
+
+```text
+790 °C = 1063.15 K
+```
+
+Therefore, published and archived results should not be described as exactly reproduced until the original temperature basis has been confirmed.
+
+This issue is documented in:
+
+```text
+docs/model_consistency_notes.md
+```
+
+---
+
+## Repository Structure
 
 ```text
 biochar-process-modeling/
+│
 ├── README.md
 ├── CITATION.cff
 ├── LICENSE
@@ -58,6 +352,7 @@ biochar-process-modeling/
 ├── pyproject.toml
 ├── requirements.txt
 ├── environment.yml
+│
 ├── data/
 │   ├── README.md
 │   ├── manifest_simulation_cases.csv
@@ -65,6 +360,7 @@ biochar-process-modeling/
 │       ├── moisture_sweep_T790_O2-N2-23-77/
 │       ├── temperature_sweep_H2O10_O2-N2-23-77/
 │       └── oxygen_sweep_H2O10_T790/
+│
 ├── docs/
 │   ├── model_scope.md
 │   ├── assumptions_and_limitations.md
@@ -75,153 +371,208 @@ biochar-process-modeling/
 │   ├── repository_roadmap.md
 │   ├── github_profile_snippet.md
 │   └── source_publications/
+│
 ├── mechanisms/
 │   ├── Wood_pyrolysis.yaml
 │   └── Wood_pyrolysis.cti
+│
 ├── originals/
 │   └── blasi_original.py
+│
 ├── src/
 │   └── biochar_model/
 │       ├── __init__.py
 │       ├── cantera_reactor.py
 │       ├── feedstock.py
 │       └── carbon_screening.py
+│
 ├── scripts/
 │   └── run_biochar_case.py
+│
 ├── examples/
 │   └── run_base_case.py
+│
 ├── notebooks/
 │   └── README.md
+│
 └── tests/
     └── test_feedstock.py
 ```
 
-## Using the curated data
+---
 
-This repository includes selected, reduced Cantera simulation outputs that can be inspected without running the full Cantera reactor model.
+## Evidence and Maturity
 
-These curated CSV files support qualitative review of:
+**Current status:** Research reconstruction and engineering screening framework.
 
-- biomass conversion;
-- biochar formation;
-- moisture sensitivity;
-- temperature sensitivity;
-- oxygen/inert-gas sensitivity;
-- carbon monoxide, hydrogen, methane, and carbon dioxide evolution.
+The repository currently provides:
 
-The selected CSV files are stored inside `data/curated/` and organized by sensitivity group. Open the `curated/` folder to access the individual CSV files for moisture, temperature, and O2/N2 atmosphere cases.
+- a documented model structure;
+- executable Python and Cantera components;
+- curated simulation outputs;
+- qualitative sensitivity cases;
+- model-consistency documentation;
+- transparent limitations;
+- basic software tests;
+- a foundation for further validation.
 
-The curated data are organized in:
+The available software tests verify selected program behavior. They do not establish that the thermochemical mechanism is quantitatively predictive.
 
-- `data/curated/moisture_sweep_T790_O2-N2-23-77/`
-- `data/curated/temperature_sweep_H2O10_O2-N2-23-77/`
-- `data/curated/oxygen_sweep_H2O10_T790/`
+The current repository does not yet provide:
 
-A case overview is provided in:
+- comprehensive elemental and mass-balance validation for every case;
+- feedstock-specific kinetic calibration;
+- experimentally validated product yields;
+- validated tar composition;
+- validated char properties;
+- validated reactor heat-transfer behavior;
+- validated residence-time distributions;
+- industrial-scale equipment design;
+- techno-economic analysis;
+- lifecycle assessment;
+- formal carbon-credit quantification;
+- guaranteed process performance.
 
-- `data/manifest_simulation_cases.csv`
+Results should therefore be presented as screening-level or research-development evidence unless validated independently.
 
-Additional notes are provided in:
+---
 
-- `data/README.md`
-- `docs/model_consistency_notes.md`
-- `docs/model_validation_plan.md`
+## Validation Requirements
 
-The data are simulated reactor outputs, not experimental measurements. They are provided for screening-level analysis, documentation, and reproducibility of qualitative trends. They should not be interpreted as experimentally validated design data for industrial-scale biochar plants.
+Progress toward a predictive model would require, among other activities:
 
-## Quick start
+- confirming all temperature and flow-rate units;
+- verifying elemental balances;
+- verifying total mass conservation;
+- checking reaction stoichiometry;
+- reviewing kinetic parameters and original sources;
+- clarifying the physical interpretation of pseudo-species;
+- validating moisture-evaporation treatment;
+- comparing predicted gas yields with experimental measurements;
+- comparing char yield with feedstock-specific data;
+- validating tar and condensable-product behavior;
+- introducing particle-scale heat and mass transfer where required;
+- characterizing reactor hydrodynamics;
+- evaluating numerical sensitivity;
+- documenting the model applicability domain.
 
-Create an environment and install the required packages:
+Validation should be conducted against datasets with sufficiently clear information on:
 
-```bash
-conda env create -f environment.yml
-conda activate biochar-carbon
-```
+- feedstock composition;
+- particle size;
+- moisture;
+- ash;
+- heating rate;
+- pressure;
+- temperature history;
+- residence time;
+- atmosphere;
+- reactor configuration;
+- analytical method;
+- product collection and closure.
 
-or with pip:
+---
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
+## Development Priorities
 
-# Windows:
-# .venv\Scripts\activate
+The next development priorities are:
 
-pip install -r requirements.txt
-```
+1. verify the current mechanism, units, and mass balances;
+2. reproduce selected archived cases under documented conditions;
+3. add automated balance and conservation checks;
+4. generate publication-quality plots from the curated data;
+5. parameterize the reactor calculations more consistently;
+6. separate feed preparation, reactor simulation, and post-processing;
+7. evaluate temperature, moisture, atmosphere, and residence-time sensitivities;
+8. compare results with suitable experimental or literature datasets;
+9. define the model applicability domain;
+10. develop higher-fidelity particle and reactor descriptions only where justified.
 
-Run the first example:
+Development should proceed from verified foundations rather than by adding complexity before the current model has been fully audited.
 
-```bash
-python scripts/run_biochar_case.py --temperature-k 1063.15 --biomass-kg-h 100 --air-kg-h 466 --moisture 0.10 --ash 0.015 --time-s 1800 --output results/base_case.csv
-```
+---
 
-The mechanism file is stored in:
+## Carbon-Management and Carbon-Credit Caution
 
-```text
-mechanisms/Wood_pyrolysis.yaml
-```
+The repository may support preliminary discussion of:
 
-The original uploaded script is preserved in:
+- carbon retained in char;
+- carbon released to gas;
+- potential energy substitution;
+- process-emission sources;
+- qualitative carbon-management pathways.
 
-```text
-originals/blasi_original.py
-```
+It does not certify carbon removal or carbon credits.
 
-## Important technical note on temperature units
+A formal carbon-credit or durable carbon-removal claim requires an applicable methodology and evidence covering, as relevant:
 
-The original script uses:
+- biomass sourcing;
+- counterfactual baseline;
+- additionality;
+- process-energy use;
+- transport emissions;
+- methane and nitrous-oxide emissions;
+- char carbon content;
+- stability and permanence;
+- intended end use;
+- leakage;
+- monitoring;
+- reporting;
+- verification;
+- uncertainty;
+- chain of custody.
 
-```python
-tk = 790.0
-```
-
-and passes this value to Cantera as Kelvin.
-
-Some publication figures and captions discuss temperatures such as 780, 790, and 800 °C. Before claiming exact reproduction of the published figures, the temperature basis must be checked and documented.
-
-For example:
-
-```text
-790 °C = 1063.15 K
-```
+Screening calculations from this repository should therefore not be presented as investment-grade, regulatory, certification, or credit-issuance evidence.
 
 See:
 
 ```text
-docs/model_consistency_notes.md
+docs/carbon_credit_caution.md
 ```
 
-## Development roadmap
+---
 
-The next recommended development steps are:
+## Responsible Use
 
-1. Clean and verify the README, data structure, and documentation.
-2. Add plotting scripts for the curated CSV data.
-3. Verify unit consistency and reproduce the baseline biomass/biochar mass-rate figure.
-4. Convert the original script into parameterized simulation functions.
-5. Add sensitivity runs for temperature, moisture, and O2/N2 atmosphere.
-6. Export reproducible CSV results and publication-quality figures.
-7. Add a screening-level carbon-management module for the three thermochemical cases.
-8. Add notebooks for educational and technical communication.
-9. Validate model behavior against experimental or literature data where possible.
+This repository is intended for:
 
-## Responsible use
+- research;
+- education;
+- model development;
+- engineering screening;
+- sensitivity analysis;
+- reproducibility;
+- validation planning;
+- early-stage process comparison.
 
-This repository does not certify carbon credits and does not provide investment-grade process design.
+It does not constitute:
 
-It supports transparent modeling, engineering interpretation, and early-stage process comparison.
+- a final reactor design;
+- a process-safety assessment;
+- a regulatory recommendation;
+- an emissions guarantee;
+- an investment-grade feasibility study;
+- a carbon-credit certification;
+- a guarantee of industrial biochar or syngas performance.
 
-Carbon-credit discussions are treated as screening-level and must be supported by full system boundaries, durable carbon storage evidence, emissions accounting, monitoring, reporting, and verification before any formal claim is made.
+Industrial application requires independent experimental validation, engineering design, process-safety review, materials assessment, environmental evaluation, economic assessment, and scale-up verification.
 
-## License
+---
 
-This repository is distributed under the MIT License unless otherwise stated. See:
+## Documentation
 
-```text
-LICENSE
-LICENSE_NOTES.md
-```
+Relevant documentation includes:
+
+- [Model Scope](docs/model_scope.md)
+- [Assumptions and Limitations](docs/assumptions_and_limitations.md)
+- [Model Consistency Notes](docs/model_consistency_notes.md)
+- [Model Validation Plan](docs/model_validation_plan.md)
+- [Carbon-Credit Caution](docs/carbon_credit_caution.md)
+- [Publications](docs/publications.md)
+- [Repository Roadmap](docs/repository_roadmap.md)
+- [Data Documentation](data/README.md)
+
+---
 
 ## Citation
 
@@ -230,3 +581,29 @@ Citation metadata are provided in:
 ```text
 CITATION.cff
 ```
+
+Users should cite the repository version and the relevant underlying technical publication when reusing the software, data, calculations, or methodology.
+
+---
+
+## License
+
+The repository is distributed under the MIT License unless otherwise stated.
+
+See:
+
+```text
+LICENSE
+LICENSE_NOTES.md
+```
+
+Historical programs, mechanisms, datasets, and publication materials may have separate provenance or reuse conditions. Users should review the relevant documentation before redistribution.
+
+---
+
+## Author
+
+**Ahmad Saylam**
+
+R&D & Technology Development Leader  
+Scientific & Engineering Consultant
