@@ -1,0 +1,53 @@
+name: pyrolysis-framework-release-gate
+
+on:
+  push:
+    branches:
+      - staging/pyrolysis-framework-v0.1.0rc2
+    paths:
+      - "staging-artifacts/Pyrolysis_Modelling_Framework_v0.1.0rc2_G7B_PreCI_2026-08-27.zip"
+      - ".github/workflows/pyrolysis-framework-rc2.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.13"
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Expand protected release candidate
+        run: python -m zipfile -e staging-artifacts/Pyrolysis_Modelling_Framework_v0.1.0rc2_G7B_PreCI_2026-08-27.zip _pmf_rc
+
+      - name: Install
+        working-directory: _pmf_rc/pyrolysis-modelling-framework
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install .
+
+      - name: Unit tests
+        working-directory: _pmf_rc/pyrolysis-modelling-framework
+        run: python -m unittest discover -s tests -v
+
+      - name: Validate qualified example
+        working-directory: _pmf_rc/pyrolysis-modelling-framework
+        run: pyrolysis-validate examples/cellulose_tga_run.json
+
+      - name: Verify qualified example suite
+        working-directory: _pmf_rc/pyrolysis-modelling-framework
+        run: pyrolysis-examples examples/suite_manifest.json --reruns 1
